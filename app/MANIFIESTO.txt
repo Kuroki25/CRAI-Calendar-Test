@@ -1,0 +1,42 @@
+# Archivos que se publican en GitHub Pages desde app/.
+# Lo comprueba app/verificar-publicacion.sh antes de cada publicacion.
+# Si agregas un archivo a app/, declaralo aqui a proposito: el flujo no publica
+# nada sin declarar. .nojekyll se excluye de la comparacion.
+
+MANIFIESTO.txt
+README.md
+css/estilos.css
+css/unificado.css
+img/foto-capacitacion-p2.jpg
+img/foto-computadores-p2.jpg
+img/foto-cubiculos-p2.jpg
+img/foto-digicampus-p3.jpg
+img/foto-grupo-p2.jpg
+img/foto-lectura-p1.jpg
+img/foto-videojuego-p3.jpg
+img/il-banner.jpg
+img/il-capacitacion.jpg
+img/il-computadores.jpg
+img/il-cubiculos.jpg
+img/il-estudio-academico-p1.jpg
+img/il-grupo.jpg
+img/il-hemeroteca-p3.jpg
+img/il-lectura.jpg
+img/il-referencia-p2.jpg
+img/il-videojuego.jpg
+img/il-zona-videojuegos.jpg
+img/logo.png
+index.html
+js/base.js
+js/correcciones.js
+js/datos-catalogo.js
+js/enc-general-def.js
+js/encuesta-general.js
+js/fin-reserva.js
+js/modulos.js
+js/pages-adaptacion.js
+js/perfil-encuesta.js
+js/runtime-local.js
+js/unificado.js
+plataforma.html
+verificar-publicacion.sh

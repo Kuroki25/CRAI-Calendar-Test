@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRAI Reserva · Catálogo real</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/unificado.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#inicio" aria-label="CRAI Reserva, inicio">
+    <span class="logo-slot" id="logoSlot"><img src="img/logo.png" alt="Universidad Autónoma de Occidente · CRAI"></span>
+    <span class="brand-t">Reserva de espacios</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Principal"></nav>
+</div><div class="demobar"><div class="wrap"><span class="dtag">PROTOTIPO</span><span class="dtxt" id="demoTxt">Catálogo real, sin reservas de ejemplo</span><div class="seg" role="group" aria-label="Ver la plataforma como"><button type="button" data-v="usuario">Vista del usuario</button><button type="button" data-v="admin">Vista de administración</button></div></div></div></header>
+<div id="banner"></div>
+<main id="app"><div class="wrap page"><p class="note">Cargando CRAI Reserva…</p></div></main>
+<aside class="drawer" id="drawer" hidden aria-label="Reserva"></aside>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script>window.CRAI_LOCAL={modo:"plataforma",clave:"crai-pages-plataforma"};</script>
+<script src="js/datos-catalogo.js"></script>
+<script src="js/runtime-local.js"></script>
+<script src="js/base.js"></script>
+<script src="js/modulos.js"></script>
+<script src="js/unificado.js"></script>
+<script src="js/fin-reserva.js"></script>
+<script src="js/perfil-encuesta.js"></script>
+<script src="js/enc-general-def.js"></script>
+<script src="js/encuesta-general.js"></script>
+<script src="js/correcciones.js"></script>
+<script src="js/pages-adaptacion.js"></script>
+</body>
+</html>

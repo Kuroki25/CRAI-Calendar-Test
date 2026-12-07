@@ -1,0 +1,17 @@
+# El prototipo debe conservarse byte a byte: app/ es una copia verificada de los
+# originales, y reescribir finales de línea rompería esa correspondencia y haría fallar
+# la comprobación previa a la publicación.
+
+* -text
+
+# Binarios explícitos, para que git no intente tratarlos como texto en los diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.zip binary
