@@ -12,6 +12,7 @@
  *   C-02  Q-011, TD-014  «0 caso(s) vencido(s)» con tiempos objetivo sin definir.
  *   C-03  SEC-10         El pie del PDF afirma que no hay datos personales.
  *   C-04  Q-028          Las solicitudes pendientes vencidas retienen la franja.
+ *   C-05  TD-017         El logotipo de Configuración apunta fuera del sitio y da 404.
  *
  * Lo que NO se pudo corregir aquí está anotado al final, con el motivo.
  */
@@ -218,6 +219,26 @@
     };
     hechas.push("C-04 solicitudes vencidas visibles");
   }
+
+  /* ------------------------------------------------------------------ C-05
+   * datos-catalogo.js declara el logotipo institucional como
+   * "../recursos/imagenes/logo-uao-crai-color.png". Ese ".." sale de la carpeta
+   * publicada, así que bajo un subdirectorio la petición se va a la raíz del
+   * dominio y responde 404: el panel «Configuración» muestra el logotipo roto
+   * (TD-017). Por file:// tampoco carga, salvo que exista el paquete completo.
+   *
+   * Comprobado el 2026-12-07: app/img/logo.png es **byte a byte** ese mismo
+   * archivo (73 676 bytes, `cmp` sin diferencias), así que repuntarlo no cambia
+   * la imagen que ve nadie, solo deja de pedirla donde no está. No se redibuja
+   * ni se sustituye ningún logotipo.
+   */
+  try {
+    var A = window.CRAI_ASSETS;
+    if (A && typeof A["logo-uao-crai"] === "string" && A["logo-uao-crai"].indexOf("../") === 0) {
+      A["logo-uao-crai"] = "img/logo.png";
+      hechas.push("C-05 logotipo institucional servido desde img/");
+    }
+  } catch (_) {}
 
   /* ------------------------------------------------------------------
    * Defectos confirmados que NO se corrigen aquí, y por qué:

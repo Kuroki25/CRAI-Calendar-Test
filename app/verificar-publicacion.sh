@@ -91,15 +91,47 @@ else
   ok "logotipo, hojas de estilo y puntos de entrada presentes"
 fi
 
-# ---------- 6. rutas absolutas que romperían bajo https://usuario.github.io/<repo>/ ----------
-# Se exceptúa /_blob/, que js/pages-adaptacion.js resuelve.
-absolutas=$(grep -rnoE '(src|href)="/[^"/][^"]*"' "$APP" --include=*.html --include=*.js 2>/dev/null \
+# ---------- 6. rutas que romperían bajo https://usuario.github.io/<repo>/ ----------
+# Dos formas de romperse, y la segunda se nos escapó una vez (TD-017):
+#   a) absolutas: "/img/x.png" se va a la raíz del dominio, no a la del repositorio.
+#      Se exceptúa /_blob/, que js/pages-adaptacion.js resuelve en el cliente.
+#   b) con "..": "../recursos/x.png" SALE de la carpeta publicada. Como solo se
+#      publica app/, lo que haya fuera no existe en el sitio. Así quedó roto el
+#      logotipo del panel «Configuración» en la primera publicación.
+# Los archivos del prototipo original no se pueden editar, así que una ruta con ".."
+# puede quedarse ahí y neutralizarse en tiempo de ejecución desde js/correcciones.js.
+# Esto no se da por bueno a ciegas: se exige que exista el repunte que la anula.
+absolutas=$(grep -rnoE '(src|href)="/[^"/][^"]*"' "$APP" --include=*.html --include=*.js --include=*.css 2>/dev/null \
   | grep -v '/_blob/' || true)
-if [ -n "$absolutas" ]; then
-  err "rutas absolutas que fallarían en un subdirectorio:"
-  printf '           %s\n' "$absolutas" | cut -c1-140
+escapan=$(grep -rnoE '["'"'"'(]\.\./[^"'"'"')]*' "$APP" --include=*.html --include=*.js --include=*.css \
+  --exclude=correcciones.js 2>/dev/null || true)
+
+sin_neutralizar=""
+if [ -n "$escapan" ]; then
+  while IFS= read -r linea; do
+    [ -z "$linea" ] && continue
+    clave=$(printf '%s' "$linea" | grep -oE '[^/]+\.(png|jpg|jpeg|svg|gif|webp|css|js)' | tail -1)
+    # ¿lo neutraliza correcciones.js reasignando CRAI_ASSETS a una ruta interna?
+    if [ -n "$clave" ] && grep -q 'CRAI_ASSETS' "$APP/js/correcciones.js" 2>/dev/null \
+       && grep -qE '= *"(img|css|js)/' "$APP/js/correcciones.js" 2>/dev/null; then
+      continue
+    fi
+    sin_neutralizar="$sin_neutralizar$linea
+"
+  done <<EOF
+$escapan
+EOF
+fi
+
+if [ -n "$absolutas" ] || [ -n "$sin_neutralizar" ]; then
+  [ -n "$absolutas" ] && { err "rutas absolutas que fallarían en un subdirectorio:"; printf '           %s\n' "$absolutas" | cut -c1-140; }
+  [ -n "$sin_neutralizar" ] && { err "rutas con .. que salen de app/ y nadie neutraliza:"; printf '           %s\n' "$sin_neutralizar" | cut -c1-140; }
 else
-  ok "todas las rutas son relativas (salvo /_blob/, que se resuelve en el cliente)"
+  if [ -n "$escapan" ]; then
+    ok "sin rutas absolutas; las que llevan .. las repunta js/correcciones.js (TD-017)"
+  else
+    ok "ninguna ruta es absoluta ni sale de app/ (salvo /_blob/, que se resuelve en el cliente)"
+  fi
 fi
 
 echo
